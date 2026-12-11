@@ -96,22 +96,27 @@ export default function Navbar() {
             <button
               aria-label="Notifications"
               className="relative hover:bg-sky-100 p-2 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 text-slate-600"
-            >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"
-                />
-              </svg>
-              {/* Unread dot: hatana ho to is span ko delete kar dein */}
-              <span className="top-2 right-2 absolute bg-rose-500 rounded-full ring-2 ring-white w-2.5 h-2.5" />
+            ><Link
+  to={user ? "/solver" : "/login"}
+  aria-label="Ask AI"
+  className="group inline-flex relative items-center gap-2 bg-gradient-to-r from-sky-600 hover:from-sky-500 via-blue-600 hover:via-blue-500 to-indigo-600 hover:to-indigo-500 shadow-md shadow-sky-600/30 hover:shadow-lg px-3 sm:px-4 py-2 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 font-semibold text-white text-sm transition-all hover:-translate-y-0.5 duration-200"
+>
+  <svg
+    className="w-5 h-5 transition-transform duration-300"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9L19 14z" />
+  </svg>
+  {/* <span className="hidden sm:inline"></span> */}
+
+  {/* Chhota "live" dot, hatana ho to is span ko delete kar do */}
+  <span className="top-0 right-0 absolute flex w-2.5 h-2.5">
+    <span className="inline-flex absolute bg-emerald-300 opacity-75 rounded-full w-full h-full animate-ping" />
+    <span className="inline-flex relative bg-emerald-400 rounded-full ring-2 ring-white w-2.5 h-2.5" />
+  </span>
+</Link>
             </button>
 
             {user ? (
