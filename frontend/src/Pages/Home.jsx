@@ -442,7 +442,7 @@ const promos = [
     href: "#birthdays",
   },
   {
-    image: "/Birthday_Party_offer.png",
+    image: "/Engagement_Offer.png",
     alt: "Birthday party special offer",
     tag: "🎂 Special Offer",
     title: "Birthday Party Offer",
