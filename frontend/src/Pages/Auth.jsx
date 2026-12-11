@@ -6,11 +6,12 @@ import { getHomePath } from "../utils/roles";
 const LOGIN_PATH = "/login";
 const SIGNUP_PATH = "/signup";
 const PROFILE_PATH = "/profile";
+const ABOUT_PATH = "/about"; // About page ka route
 const LOGO_SRC = "/Even_handler_Logo.png"; // Navbar wala hi logo
 const FOOTER_LINKS = [
   ["Home", "/"],
   ["Features", "#features"],
-  ["About", "/about"],
+  ["About", ABOUT_PATH],
   ["Contact", "/contact"],
 ];
 const HERO_IMAGE =
@@ -56,6 +57,7 @@ const ICONS = {
   box: "M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM12 12l8-4.5M12 12v9M12 12L4 7.5",
   calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01",
   arrow: "M5 12h14M13 6l6 6-6 6",
+  info: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 11v5M12 7.5h.01",
   instagram:
     "M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zM12 16a4 4 0 100-8 4 4 0 000 8zM17.5 6.5h.01",
   facebook: "M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z",
@@ -99,6 +101,26 @@ const MORE_FEATURES = [
   { icon: ICONS.calendar, title: "Event Management", text: "Organize, schedule and manage all your events in one place.", card: "from-rose-50", tile: "bg-rose-100 text-rose-500" },
   { icon: ICONS.envelope, title: "Invitations", text: "Create and share digital invitations with ease.", card: "from-indigo-50", tile: "bg-indigo-100 text-indigo-600" },
   { icon: ICONS.users, title: "Collaboration", text: "Work with your team, family and vendors in real-time.", card: "from-teal-50", tile: "bg-teal-100 text-teal-600" },
+];
+
+// Ye ek sequence hai, isliye numbering rakhi hai
+const STEPS = [
+  { title: "Create your account", text: "Sign up free as a Customer or a Vendor in under a minute.", icon: ICONS.userPlus },
+  { title: "Explore & shortlist", text: "Browse venues, vendors and packages and save your favorites.", icon: ICONS.pin },
+  { title: "Plan with AI", text: "Let AI build your budget, backup plan and invitations.", icon: ICONS.sparkle },
+  { title: "Book & celebrate", text: "Confirm bookings, invite guests and enjoy your event.", icon: ICONS.calendar },
+];
+
+const ABOUT_POINTS = [
+  "Built end-to-end with React, Node.js and PostgreSQL",
+  "Separate, secure dashboards for Customers, Vendors and Admins",
+  "Five AI tools powered by Google Gemini",
+];
+
+const ABOUT_STATS = [
+  { value: "3", label: "User roles" },
+  { value: "5", label: "AI tools" },
+  { value: "24/7", label: "AI chatbot" },
 ];
 
 /* ---------- styles: halki entrance animation ---------- */
@@ -153,7 +175,7 @@ export default function Auth() {
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-950/45 to-slate-950/10" />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
 
-        <div className="relative items-center gap-10 grid lg:grid-cols-2 mx-auto px-4 sm:px-6 py-12 lg:py-14 max-w-7xl lg:min-h-[31rem]">
+        <div className="relative items-center gap-10 grid lg:grid-cols-2 mx-auto px-4 sm:px-6 py-14 lg:py-16 max-w-7xl lg:min-h-[32rem]">
           {/* ---------- left: copy ---------- */}
           <div className="text-white">
             <div className="au-in-1">
@@ -184,6 +206,24 @@ export default function Auth() {
                   </p>
                 </div>
               ))}
+            </div>
+
+            {/* About page ka button (hero) */}
+            <div className="flex flex-wrap items-center gap-3 mt-10 au-in-3">
+              <Link
+                to={ABOUT_PATH}
+                className="group inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur px-5 py-3 rounded-full focus:outline-none ring-1 ring-white/40 focus-visible:ring-2 focus-visible:ring-emerald-300 font-semibold text-white text-sm transition-colors"
+              >
+                <Icon d={ICONS.info} className="w-4 h-4" />
+                About EventHandler
+                <Icon d={ICONS.arrow} className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <a
+                href="#how-it-works"
+                className="px-2 py-3 font-medium text-white/80 hover:text-white text-sm hover:underline underline-offset-4 transition-colors"
+              >
+                See how it works
+              </a>
             </div>
           </div>
 
@@ -340,6 +380,18 @@ export default function Auth() {
                     </li>
                   ))}
                 </ul>
+
+                {/* About page ka link (card ke andar) */}
+                <p className="mt-5 pt-4 border-slate-100 border-t text-slate-500 text-xs text-center">
+                  New here?{" "}
+                  <Link
+                    to={ABOUT_PATH}
+                    className="inline-flex items-center gap-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 font-semibold text-emerald-700 hover:text-emerald-900 hover:underline underline-offset-4 transition-colors"
+                  >
+                    Learn more about us
+                    <Icon d={ICONS.arrow} className="w-3.5 h-3.5" />
+                  </Link>
+                </p>
               </div>
             </div>
           </div>
@@ -347,7 +399,7 @@ export default function Auth() {
       </section>
 
       {/* ================= AI POWERED FEATURES ================= */}
-      <section id="features" className="bg-emerald-50/70 px-4 sm:px-6 py-16 scroll-mt-4">
+      <section id="features" className="bg-emerald-50/70 px-4 sm:px-6 py-16 sm:py-20 scroll-mt-4">
         <div className="mx-auto max-w-7xl text-center">
           <Pill icon={ICONS.sparkle} className="bg-emerald-100 text-emerald-700 uppercase">
             AI Powered Features
@@ -376,8 +428,53 @@ export default function Auth() {
         </div>
       </section>
 
+      {/* ================= HOW IT WORKS ================= */}
+      <section id="how-it-works" className="px-4 sm:px-6 py-16 sm:py-20 scroll-mt-4">
+        <div className="mx-auto max-w-7xl">
+          <div className="text-center">
+            <Pill className="bg-emerald-50 text-emerald-700 uppercase">How it works</Pill>
+            <h2 className="mt-4 font-bold text-slate-900 text-3xl sm:text-4xl">
+              From idea to celebration in four steps
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-slate-600">
+              No spreadsheets, no endless calls. Follow the steps below and let EventHandler do the heavy lifting.
+            </p>
+          </div>
+
+          <ol className="gap-5 grid sm:grid-cols-2 lg:grid-cols-4 mt-12">
+            {STEPS.map((s, i) => (
+              <li
+                key={s.title}
+                className="relative bg-white p-6 rounded-2xl ring-1 ring-slate-200"
+              >
+                <div className="flex justify-between items-start">
+                  <span className="flex justify-center items-center bg-emerald-100 rounded-xl w-12 h-12 text-emerald-700">
+                    <Icon d={s.icon} className="w-6 h-6" />
+                  </span>
+                  {/* <span className="font-extrabold text-emerald-200 text-4xl leading-none">
+                    {String(i + 1).padStart(2, "0")}
+                  </span> */}
+                </div>
+                <h3 className="mt-5 font-semibold text-slate-900">{s.title}</h3>
+                <p className="mt-2 text-slate-600 text-sm leading-relaxed">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="flex justify-center mt-10">
+            <Link
+              to={loggedIn ? getHomePath(user.role) : SIGNUP_PATH}
+              className="group inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 shadow-emerald-900/20 shadow-md px-6 py-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 font-semibold text-white text-sm transition-colors"
+            >
+              {loggedIn ? "Continue Planning" : "Start planning for free"}
+              <Icon d={ICONS.arrow} className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ================= MORE POWERFUL FEATURES ================= */}
-      <section className="px-4 sm:px-6 py-16">
+      <section className="bg-slate-50 px-4 sm:px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl">
           <div className="text-center">
             <Pill className="bg-emerald-50 text-emerald-700 uppercase">Everything you need</Pill>
@@ -405,9 +502,68 @@ export default function Auth() {
         </div>
       </section>
 
+      {/* ================= ABOUT TEASER (About page ka route) ================= */}
+      <section className="px-4 sm:px-6 py-16 sm:py-20">
+        <div className="items-center gap-10 lg:gap-14 grid lg:grid-cols-2 mx-auto max-w-7xl">
+          <div>
+            <Pill icon={ICONS.info} className="bg-emerald-50 text-emerald-700 uppercase">
+              About us
+            </Pill>
+            <h2 className="mt-4 font-bold text-slate-900 text-3xl sm:text-4xl leading-tight">
+              The story behind EventHandler
+            </h2>
+            <p className="mt-4 max-w-lg text-slate-600 leading-relaxed">
+              Event planning should feel exciting, not exhausting. EventHandler brings vendors, venues, guests
+              and AI planning into one simple platform, so you can focus on the moments that matter.
+            </p>
+
+            <ul className="space-y-3 mt-6">
+              {ABOUT_POINTS.map((p) => (
+                <li key={p} className="flex items-start gap-3 text-slate-700 text-sm">
+                  <span className="flex flex-shrink-0 justify-center items-center bg-emerald-100 mt-0.5 rounded-full w-5 h-5 text-emerald-700">
+                    <Icon d={ICONS.check} className="w-3 h-3" strokeWidth={2.4} />
+                  </span>
+                  {p}
+                </li>
+              ))}
+            </ul>
+
+            {/* <Link
+              to={ABOUT_PATH}
+              className="group inline-flex items-center gap-2 bg-emerald-700 hover:bg-emerald-800 shadow-emerald-900/20 shadow-md mt-8 px-6 py-3 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 font-semibold text-white text-sm transition-colors"
+            >
+              Read our story
+              <Icon d={ICONS.arrow} className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+            </Link> */}
+          </div>
+
+          <div className="bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-800 shadow-emerald-900/20 shadow-xl p-6 sm:p-8 rounded-3xl text-white">
+            <div className="gap-3 sm:gap-4 grid grid-cols-3">
+              {ABOUT_STATS.map((s) => (
+                <div key={s.label} className="bg-white/10 px-3 py-5 rounded-2xl ring-1 ring-white/15 text-center">
+                  <p className="font-extrabold text-emerald-300 text-2xl sm:text-3xl">{s.value}</p>
+                  <p className="mt-1 text-emerald-50/80 text-xs">{s.label}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-6 text-emerald-50/90 text-sm leading-relaxed">
+              Curious who built it and how it works under the hood? The About page covers the mission, the tech
+              stack and the developer behind the project.
+            </p>
+            <Link
+              to={ABOUT_PATH}
+              className="group inline-flex items-center gap-2 mt-4 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 font-semibold text-emerald-300 hover:text-white text-sm transition-colors"
+            >
+              About Us
+              <Icon d={ICONS.arrow} className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ================= CTA BANNER ================= */}
-      <section className="px-4 sm:px-6 pb-14">
-        <div className="flex md:flex-row flex-col md:items-center gap-6 bg-gradient-to-r from-emerald-950 via-[#0b3b36] to-teal-900 mx-auto px-6 sm:px-10 py-8 rounded-2xl max-w-7xl text-white">
+      <section className="px-4 sm:px-6 pb-16">
+        <div className="flex md:flex-row flex-col md:items-center gap-6 bg-gradient-to-r from-emerald-950 via-[#0b3b36] to-teal-900 mx-auto px-6 sm:px-10 py-9 rounded-2xl max-w-7xl text-white">
           <Icon d={ICONS.sparkle} className="flex-shrink-0 w-12 h-12 text-emerald-300" strokeWidth={1.4} />
           <div className="flex-1">
             <h2 className="font-bold text-xl sm:text-2xl">Ready to Plan Your Next Event?</h2>
@@ -426,7 +582,7 @@ export default function Auth() {
       </section>
 
       {/* ================= FOOTER ================= */}
-      <footer className="bg-[#0a1f24] px-4 sm:px-6 py-8 text-white">
+      <footer className="bg-[#0a1f24] px-4 sm:px-6 py-10 text-white">
         <div className="items-center gap-6 grid md:grid-cols-3 mx-auto max-w-7xl">
           <div className="flex items-center gap-3">
             <span className="flex justify-center items-center border border-emerald-400/60 rounded-lg w-10 h-10 text-emerald-300">
@@ -476,7 +632,7 @@ export default function Auth() {
           </div>
         </div>
 
-        <p className="mx-auto mt-6 pt-5 border-white/10 border-t max-w-7xl text-white/50 text-xs text-center">
+        <p className="mx-auto mt-8 pt-5 border-white/10 border-t max-w-7xl text-white/50 text-xs text-center">
           © {new Date().getFullYear()} EventHandler. All rights reserved.
         </p>
       </footer>
