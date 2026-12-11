@@ -10,9 +10,12 @@ const pool = require("./db");
 const authRoute = require("./routes/auth"); // NEW: signup / login
 const categoriesRoute = require("./routes/categories");
 const eventsRoute = require("./routes/events");
-const vendorsRoute = require("./routes/vendors");
-const venuesRoute = require("./routes/venues");
-const packagesRoute = require("./routes/packages");
+// const vendorsRoute = require("./routes/vendors");
+const vendorsRoute=require("./routes/Vendors");
+const venuesRoute=require("./routes/Venues");
+const packagesRoute =require("./routes/Packages");
+// const venuesRoute = require("./routes/venues");
+// const packagesRoute = require("./routes/packages");
 const guestRoutes = require("./routes/Guestroutes"); // file ka naam bilkul yahi hona chahiye (capital G, chhota r)
 const solverRoutes = require("./routes/solverRoutes");
 
