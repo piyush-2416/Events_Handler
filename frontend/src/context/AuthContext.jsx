@@ -1,7 +1,9 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
-// VITE_API_URL ke end mein /api hona chahiye (neeche dekho)
+// VITE_API_URL ke end mein /api hona chahiye (e.g. https://xyz.onrender.com/api)
 const API = `${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/auth`;
+
+const AuthContext = createContext(null);
 
 // Poore app me user ki login state yahan se milegi
 export function AuthProvider({ children }) {
@@ -42,15 +44,12 @@ export function AuthProvider({ children }) {
     authRequest("signup", { name, email, password, role });
   const login = (email, password) => authRequest("login", { email, password });
 
-  // const logout = () => {
-  //   localStorage.removeItem("token");
-  //   setUser(null);
-  // };
-const logout = () => {
-  localStorage.removeItem("token");
-  setUser(null);
-  window.location.replace("/"); // full reload, seedha Auth page khulega
-};
+  const logout = () => {
+    localStorage.removeItem("token");
+    setUser(null);
+    window.location.replace("/"); // full reload, seedha Auth page khulega
+  };
+
   return (
     <AuthContext.Provider value={{ user, loading, signup, login, logout }}>
       {children}
