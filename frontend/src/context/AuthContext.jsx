@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 
-const API = "http://localhost:5000/api/auth";
-const AuthContext = createContext(null);
+// VITE_API_URL ke end mein /api hona chahiye (neeche dekho)
+const API = `${import.meta.env.VITE_API_URL || "http://localhost:5000/api"}/auth`;const AuthContext = createContext(null);
 
 // Poore app me user ki login state yahan se milegi
 export function AuthProvider({ children }) {
