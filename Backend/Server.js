@@ -7,15 +7,12 @@ const { GoogleGenAI } = require("@google/genai");
 const pool = require("./db");
 
 // ---------- Routes ----------
-const authRoute = require("./routes/auth"); // NEW: signup / login
+const authRoute = require("./routes/auth"); // signup / login
 const categoriesRoute = require("./routes/categories");
 const eventsRoute = require("./routes/events");
-// const vendorsRoute = require("./routes/vendors");
-const vendorsRoute=require("./routes/Vendors");
-const venuesRoute=require("./routes/Venues");
-const packagesRoute =require("./routes/Packages");
-// const venuesRoute = require("./routes/venues");
-// const packagesRoute = require("./routes/packages");
+const vendorsRoute = require("./routes/Vendors");
+const venuesRoute = require("./routes/Venues");
+const packagesRoute = require("./routes/Packages");
 const guestRoutes = require("./routes/Guestroutes"); // file ka naam bilkul yahi hona chahiye (capital G, chhota r)
 const solverRoutes = require("./routes/solverRoutes");
 
@@ -33,7 +30,21 @@ Rules:
 `;
 
 // ---------- Middlewares (SABSE PEHLE, kisi bhi route se pehle) ----------
-app.use(cors({ origin: "http://localhost:5173" })); // Vite frontend ka URL
+// Kin websites ko backend se baat karne di jaye
+const allowedOrigins = [
+  "http://localhost:5173", // local Vite
+  process.env.FRONTEND_URL, // Render me set karna: https://your-site.netlify.app (end me / mat lagana)
+].filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, cb) => {
+      // origin undefined = Postman / server-to-server / health check, isse allow rakho
+      if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+      cb(new Error("Not allowed by CORS"));
+    },
+  }),
+);
 app.use(express.json());
 
 // ---------- Budget planner (Gemini) ----------
@@ -58,7 +69,7 @@ app.post("/api/plan", async (req, res) => {
 });
 
 // ---------- API routes ----------
-app.use("/api/auth", authRoute); // NEW: /api/auth/signup, /login, /me
+app.use("/api/auth", authRoute); // /api/auth/signup, /login, /me
 app.use("/api/solve", solverRoutes); // AI Event Problem Solver
 app.use("/api", guestRoutes(pool)); // guest list (/api/events/:eventId/guests, /api/guests/:id)
 app.use("/api/categories", categoriesRoute);
@@ -75,6 +86,4 @@ app.use((req, res) => res.status(404).json({ error: "Route not found" }));
 
 // ---------- Start server ----------
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () =>
-  console.log(`Server running on http://localhost:${PORT}`),
-);
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
